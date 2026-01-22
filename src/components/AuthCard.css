@@ -1,0 +1,714 @@
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Wrapper */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(to bottom right,
+    rgba(254, 242, 242, 0.5),
+    rgba(243, 232, 255, 0.4),
+    rgba(236, 253, 245, 0.5));
+  position: relative;
+  overflow: hidden;
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+}
+
+/* Enhanced animated blobs for liquid effect */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.7;
+  animation: liquidMove 25s ease-in-out infinite;
+}
+
+.blob-1 {
+  top: -15%;
+  left: -15%;
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(135deg,
+    rgba(254, 205, 211, 0.7),
+    rgba(251, 207, 232, 0.5),
+    rgba(221, 214, 254, 0.6));
+  animation-duration: 20s;
+}
+
+.blob-2 {
+  bottom: -15%;
+  right: -15%;
+  width: 700px;
+  height: 700px;
+  background: linear-gradient(135deg,
+    rgba(153, 246, 228, 0.6),
+    rgba(165, 243, 252, 0.5),
+    rgba(191, 219, 254, 0.6));
+  animation-duration: 25s;
+  animation-delay: 2s;
+}
+
+.blob-3 {
+  top: 35%;
+  right: 15%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle,
+    rgba(221, 214, 254, 0.5),
+    rgba(196, 181, 253, 0.4),
+    rgba(251, 207, 232, 0.4));
+  animation-duration: 30s;
+  animation-delay: 4s;
+}
+
+.blob-4 {
+  bottom: 35%;
+  left: 15%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle,
+    rgba(191, 219, 254, 0.5),
+    rgba(153, 246, 228, 0.5),
+    rgba(167, 243, 208, 0.4));
+  animation-duration: 28s;
+  animation-delay: 6s;
+}
+
+@keyframes liquidMove {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 50% 45% 55% 50%;
+  }
+  25% {
+    transform: translate(80px, -80px) scale(1.1) rotate(90deg);
+    border-radius: 45% 55% 50% 60%;
+  }
+  50% {
+    transform: translate(120px, 60px) scale(0.95) rotate(180deg);
+    border-radius: 55% 50% 60% 45%;
+  }
+  75% {
+    transform: translate(-60px, 100px) scale(1.05) rotate(270deg);
+    border-radius: 50% 60% 45% 55%;
+  }
+}
+
+/* Floating accent circles */
+.accent {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.5;
+  animation: float 15s ease-in-out infinite;
+}
+
+.accent-1 {
+  top: 10%;
+  right: 15%;
+  width: 150px;
+  height: 150px;
+  background: rgba(94, 234, 212, 0.4);
+  animation-delay: 1s;
+}
+
+.accent-2 {
+  bottom: 15%;
+  left: 10%;
+  width: 120px;
+  height: 120px;
+  background: rgba(196, 181, 253, 0.4);
+  animation-delay: 3s;
+}
+
+.accent-3 {
+  top: 60%;
+  right: 30%;
+  width: 100px;
+  height: 100px;
+  background: rgba(251, 113, 133, 0.35);
+  animation-delay: 5s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -40px) scale(1.1);
+  }
+  66% {
+    transform: translate(-40px, 30px) scale(0.9);
+  }
+}
+
+/* Enhanced glass card with stronger liquid glass effect */
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.2) 100%);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.2),
+    0 30px 60px -12px rgba(31, 38, 135, 0.15),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.6);
+  padding: 2.5rem;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Glass shimmer effect */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent);
+  animation: shimmer 4s infinite;
+  z-index: 1;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Animated liquid background inside card */
+.auth-card::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(254, 205, 211, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(191, 219, 254, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(221, 214, 254, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 20%, rgba(153, 246, 228, 0.3) 0%, transparent 50%);
+  animation: liquidBackground 15s ease-in-out infinite;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+@keyframes liquidBackground {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(10%, -10%) rotate(120deg);
+  }
+  66% {
+    transform: translate(-10%, 10%) rotate(240deg);
+  }
+}
+
+/* Header */
+.card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #2dd4bf, #10b981, #059669);
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  box-shadow: 
+    0 10px 25px rgba(45, 212, 191, 0.4),
+    0 5px 10px rgba(45, 212, 191, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 50%);
+  pointer-events: none;
+}
+
+.logo svg {
+  width: 32px;
+  height: 32px;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.02em;
+}
+
+.card-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.25rem 0;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.03em;
+}
+
+.card-subtitle {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #6b7280;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: -0.01em;
+  padding-left: 0.5rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #1f2937;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(249, 250, 251, 0.8) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229, 231, 235, 0.6);
+  border-radius: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.01em;
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.form-group input:focus {
+  border-color: rgba(45, 212, 191, 0.6);
+  box-shadow: 
+    0 0 0 4px rgba(45, 212, 191, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+/* Password field */
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  padding-right: 3rem;
+  width: 100%;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229, 231, 235, 0.4);
+  border-radius: 8px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.password-toggle:hover {
+  color: #374151;
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(209, 213, 219, 0.6);
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Forgot password */
+.forgot-password {
+  text-align: right;
+  margin-top: -0.5rem;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.link-button:hover {
+  color: #111827;
+}
+
+/* Submit button with glass effect */
+.submit-button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #059669, #0d9488, #14b8a6);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 
+    0 10px 25px rgba(5, 150, 105, 0.3),
+    0 5px 10px rgba(13, 148, 136, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.submit-button:hover {
+  background: linear-gradient(135deg, #047857, #0f766e, #0d9488);
+  box-shadow: 
+    0 15px 35px rgba(5, 150, 105, 0.4),
+    0 8px 15px rgba(13, 148, 136, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* Divider */
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(209, 213, 219, 0.5),
+    transparent);
+}
+
+.divider span {
+  position: relative;
+  display: inline-block;
+  padding: 0 1rem;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(249, 250, 251, 0.8));
+  backdrop-filter: blur(10px);
+  color: #6b7280;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+}
+
+/* Google button with glass effect */
+.google-button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #374151;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(249, 250, 251, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229, 231, 235, 0.7);
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.google-button:hover {
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(249, 250, 251, 0.95) 100%);
+  border-color: rgba(209, 213, 219, 0.8);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
+}
+
+.google-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Toggle section */
+.toggle-section {
+  margin-top: 1.5rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.toggle-section p {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #6b7280;
+  margin: 0;
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.toggle-button {
+  background: none;
+  border: none;
+  color: #0d9488;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.toggle-button:hover {
+  color: #0f766e;
+}
+
+/* Success Icon (for success pages) */
+.success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #10b981, #059669, #047857);
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  box-shadow: 
+    0 10px 25px rgba(16, 185, 129, 0.4),
+    0 5px 10px rgba(5, 150, 105, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  animation: successPulse 2s ease-in-out infinite;
+}
+
+.success-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 50%);
+  pointer-events: none;
+}
+
+.success-icon svg {
+  width: 40px;
+  height: 40px;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  z-index: 1;
+  position: relative;
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 10px 25px rgba(16, 185, 129, 0.4),
+      0 5px 10px rgba(5, 150, 105, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 
+      0 15px 35px rgba(16, 185, 129, 0.5),
+      0 8px 15px rgba(5, 150, 105, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Success Content */
+.success-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.success-message {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .auth-wrapper {
+    padding: 1rem;
+  }
+
+  .auth-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .blob-1,
+  .blob-2 {
+    width: 400px;
+    height: 400px;
+  }
+
+  .blob-3,
+  .blob-4 {
+    width: 300px;
+    height: 300px;
+  }
+
+  .accent {
+    width: 80px;
+    height: 80px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .auth-card {
+    padding: 1.5rem;
+    border-radius: 24px;
+  }
+
+  .form-group input,
+  .submit-button,
+  .google-button {
+    padding: 0.75rem 1rem;
+  }
+
+  .logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .logo svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .success-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .success-icon svg {
+    width: 35px;
+    height: 35px;
+  }
+}
